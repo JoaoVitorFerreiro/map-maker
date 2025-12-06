@@ -1,0 +1,188 @@
+### Variáveis
+@baseUrl = http://localhost:8080
+@apiUrl = {{baseUrl}}/api/v1
+
+### Health Check
+GET {{baseUrl}}/health
+
+### Reset
+GET {{apiUrl}}/reset
+
+###############################################
+# CATEGORIES
+###############################################
+
+### Listar todas as categorias
+GET {{apiUrl}}/categories
+
+### Criar nova categoria
+POST {{apiUrl}}/categories
+Content-Type: application/json
+
+{
+  "name": "Academia",
+  "description": "Academias e centros de fitness"
+}
+
+### Criar outra categoria
+POST {{apiUrl}}/categories
+Content-Type: application/json
+
+{
+  "name": "Padaria",
+  "description": "Padarias e confeitarias"
+}
+
+### Atualizar categoria
+PUT {{apiUrl}}/categories/5
+Content-Type: application/json
+
+{
+  "name": "Academia de Musculação",
+  "description": "Academias, crossfit e centros de fitness"
+}
+
+### Deletar categoria
+DELETE {{apiUrl}}/categories/6
+
+###############################################
+# LOCATIONS - CRIAR
+###############################################
+
+### 1. Criar localização - Restaurante
+POST {{apiUrl}}/locations
+Content-Type: application/json
+
+{
+  "name": "Pizzaria Bella Napoli",
+  "address": "Av. Paulista, 1000 - São Paulo, SP",
+  "latitude": -23.5613,
+  "longitude": -46.6565,
+  "category_id": 1
+}
+
+### 2. Criar localização - Parque
+POST {{apiUrl}}/locations
+Content-Type: application/json
+
+{
+  "name": "Parque Ibirapuera",
+  "address": "Av. Pedro Álvares Cabral - São Paulo, SP",
+  "latitude": -23.5873,
+  "longitude": -46.6573,
+  "category_id": 2
+}
+
+### 3. Criar localização - Mercado
+POST {{apiUrl}}/locations
+Content-Type: application/json
+
+{
+  "name": "Supermercado Pão de Açúcar",
+  "address": "Rua Augusta, 2690 - São Paulo, SP",
+  "latitude": -23.5558,
+  "longitude": -46.6659,
+  "category_id": 3
+}
+
+###############################################
+# LOCATIONS - LISTAR
+###############################################
+
+### Listar todas as localizações
+GET {{apiUrl}}/locations
+
+### Listar localizações filtradas por categoria (Restaurante)
+GET {{apiUrl}}/locations?category_id=1
+
+### Listar localizações filtradas por categoria (Parque)
+GET {{apiUrl}}/locations?category_id=2
+
+###############################################
+# LOCATIONS - BUSCAR POR ID
+###############################################
+
+### Buscar localização ID 1
+GET {{apiUrl}}/locations/1
+
+### Buscar localização ID 2
+GET {{apiUrl}}/locations/2
+
+###############################################
+# LOCATIONS - ATUALIZAR
+###############################################
+
+### Atualizar localização completa (ID 1)
+PUT {{apiUrl}}/locations/2
+Content-Type: application/json
+
+{
+  "name": "Pizzaria Bella Napoli - Jardins",
+  "address": "Av. Paulista, 1000 - Jardins, São Paulo, SP",
+  "latitude": -23.5613,
+  "longitude": -46.6565,
+  "category_id": 1
+}
+
+### Atualizar apenas o nome (ID 2)
+PUT {{apiUrl}}/locations/2
+Content-Type: application/json
+
+{
+  "name": "Parque Ibirapuera - Portão 3"
+}
+
+###############################################
+# LOCATIONS - DELETAR
+###############################################
+
+### Deletar localização (ID 3)
+DELETE {{apiUrl}}/locations/1
+
+###############################################
+# TESTES DE ERRO
+###############################################
+
+### Criar localização com categoria inexistente
+POST {{apiUrl}}/locations
+Content-Type: application/json
+
+{
+  "name": "Local Inválido",
+  "latitude": -23.5489,
+  "longitude": -46.6388,
+  "category_id": 999
+}
+
+### Criar localização sem nome
+POST {{apiUrl}}/locations
+Content-Type: application/json
+
+{
+  "address": "Rua Teste",
+  "latitude": -23.5489,
+  "longitude": -46.6388,
+  "category_id": 1
+}
+
+### Buscar localização inexistente
+GET {{apiUrl}}/locations/9999
+
+### Atualizar localização inexistente
+PUT {{apiUrl}}/locations/9999
+Content-Type: application/json
+
+{
+  "name": "Não existe"
+}
+
+### Deletar localização inexistente
+DELETE {{apiUrl}}/locations/9999
+
+### Criar categoria sem nome
+POST {{apiUrl}}/categories
+Content-Type: application/json
+
+{
+  "description": "Apenas descrição"
+}
